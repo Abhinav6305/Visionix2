@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VEIXON</title>
+<meta name="description" content="VEIXON Softwares Pvt. Ltd. — a Hyderabad technology studio building AI products and custom software. Products, services, team and contact.">
+<meta name="claude:search" content="The full company website for VEIXON Softwares Pvt. Ltd., a Hyderabad technology studio, as a scroll-driven 3D experience. A live WebGL forge sits behind the whole page: scrolling drops a glowing idea into molten metal, draws it as a blueprint, builds it into an app and launches it as a rocket. Pinned sections, a horizontal product reel, flip-in service cards, a team wall, a marquee, custom cursor and an intro loader. Black and molten orange.">
+<link rel="icon" href="logo/favicon.png">
+<meta property="og:title" content="VEIXON Softwares Pvt. Ltd.">
+<meta property="og:description" content="We deliver cutting-edge products and services to transform your business and drive sustainable growth through innovation and technology.">
+<meta property="og:image" content="logo/veixon-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@112,700;125,800;125,900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a confident young studio — warm, bold, theatrical
+   IDEA: the whole site is a forge; scrolling is the act of forging an idea into a product
+   PICTURE: a persistent WebGL forge behind every section — orb, molten pool, blueprint, product, rocket — driven by scroll
+   COLOUR and TYPE: black, molten orange #ff6a00, warm white; wide Archivo headings, Inter text
+   LAYOUT: loader → hero → manifesto (sticky) → forge process (sticky, 3D) → products (horizontal) → services → marquee → team → contact → giant wordmark */
+:root{color-scheme:dark;--bg:#000;--ink:#f4f1ec;--mute:#a39b92;--hot:#ff6a00;--hot2:#ff8a33;--line:#25201c;--card:#0f0c0a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}img{display:block;max-width:100%}
+.band{position:relative;z-index:2;padding:clamp(72px,10vw,140px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.eyebrow{display:block;color:var(--hot2);font:600 14px Inter;margin-bottom:14px}
+h2{font:800 clamp(34px,5vw,60px)/1.02 Archivo;font-stretch:125%;margin:0 0 16px;text-wrap:balance}
+.lede{color:var(--mute);font-size:17px;max-width:56ch;margin:0}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 26px;border-radius:999px;border:0;background:var(--hot);color:#160800;font:700 16px Inter;text-decoration:none;cursor:pointer;white-space:nowrap;will-change:transform}
+.btn:hover,.btn:focus-visible{background:var(--hot2)}
+.btn.ghost{background:none;color:var(--ink);border:1px solid #4a3d33}.btn.ghost:hover{border-color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot2);outline-offset:3px}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}.w>i{display:inline-block;font-style:normal;will-change:transform}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
+::selection{background:var(--hot);color:#160800}
+html{scrollbar-width:thin;scrollbar-color:#ff6a00 #000}
+.grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .9s steps(6) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-5%,3%)}40%{transform:translate(4%,-4%)}60%{transform:translate(-3%,5%)}80%{transform:translate(5%,2%)}}
+.vig{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.65))}
+.sprog{position:fixed;top:0;left:0;right:0;height:2px;z-index:61;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#ff3d00,#ffb36b)}
+.flash{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;background:radial-gradient(circle at 70% 40%,rgba(255,220,180,.9),rgba(255,106,0,.35) 40%,transparent 70%)}
+.dots{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:40;display:grid;gap:12px}
+.dots a{display:flex;align-items:center;justify-content:flex-end;gap:10px;text-decoration:none;font:600 12px Inter;color:transparent;min-height:20px;transition:color .3s}
+.dots a i{width:8px;height:8px;border-radius:50%;border:1px solid #6f655c;transition:transform .3s,background .3s,border-color .3s}
+.dots a:hover,.dots a:focus-visible{color:var(--ink)}.dots a.on i{background:var(--hot);border-color:var(--hot);transform:scale(1.35)}
+@media(max-width:1100px){.dots{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<style>
+#load{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;clip-path:inset(0 0 0 0)}
+#load .lw{display:flex;font:900 clamp(56px,13vw,180px)/1 Archivo;font-stretch:125%;letter-spacing:-.02em}
+#load .lw span{display:inline-block;color:#1c1410;transition:color .3s,text-shadow .3s}
+#load .lw span.hot{color:var(--ink);text-shadow:0 0 40px rgba(255,106,0,.8),0 0 6px #ff8a33}
+#load .pc{position:absolute;bottom:32px;left:max(5vw,16px);right:max(5vw,16px);display:flex;justify-content:space-between;font:600 13px Inter;color:var(--mute)}
+#load .pb{position:absolute;bottom:0;left:0;height:3px;width:0;background:var(--hot)}
+</style>
+<div id="load" aria-hidden="true"><div class="lw" id="lw"></div><div class="pc"><span>Firing up the forge</span><span id="lp">0%</span></div><div class="pb" id="lb"></div></div>
+<div class="grain" aria-hidden="true"></div><div class="vig" aria-hidden="true"></div><div class="sprog" id="sprog"></div><div class="flash" id="flash"></div>
+<nav class="dots" id="dots" aria-label="Sections"><a href="#top">Intro<i></i></a><a href="#mani">Manifesto<i></i></a><a href="#forge">Forge<i></i></a><a href="#products">Products<i></i></a><a href="#services">Services<i></i></a><a href="#team">Team<i></i></a><a href="#contact">Contact<i></i></a></nav>
+
+<style>
+.nav{position:fixed;z-index:50;top:0;left:0;right:0;transition:background .3s,border-color .3s,transform .4s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(0,0,0,.78);backdrop-filter:blur(12px);border-color:var(--line)}
+.nav.hide{transform:translateY(-100%)}
+.nav .in{display:flex;align-items:center;gap:24px;padding:14px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 20px Archivo;font-stretch:125%}
+.brand img{height:34px;width:auto}.brand b{color:var(--hot)}
+.links{display:flex;gap:26px;margin:0 0 0 auto;list-style:none;padding:0}
+.links a{text-decoration:none;color:var(--mute);font-size:15px;padding:10px 0;display:inline-block;position:relative}
+.links a::after{content:'';position:absolute;left:0;right:100%;bottom:6px;height:1px;background:var(--hot);transition:right .3s}
+.links a:hover{color:var(--ink)}.links a:hover::after{right:0}
+.nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font-size:20px;cursor:pointer}
+@media(max-width:860px){.links,.nav .btn{display:none}.burger{display:block}.nav.open{background:#000}.nav.open .links{display:grid;position:absolute;top:100%;left:0;right:0;background:#000;border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 16px;gap:0}.nav.open .links a{padding:12px 0;font-size:18px;color:var(--ink)}}
+</style>
+<header class="nav" id="nav"><div class="in">
+<a class="brand" href="#top" aria-label="VEIXON Softwares home"><img src="logo/veixon-logo.png" alt="VEIXON Softwares Pvt. Ltd."></a>
+<ul class="links" id="links"><li><a href="#forge">Process</a></li><li><a href="#products">Products</a></li><li><a href="#services">Services</a></li><li><a href="#team">Team</a></li><li><a href="#contact">Contact</a></li></ul>
+<a class="btn" href="#contact" data-mag>Get in touch</a>
+<button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+</div></header>
+
+<style>
+.hero{position:relative;z-index:2;height:100vh;height:100svh;min-height:640px}
+.hero .wrap{height:100%;display:flex;flex-direction:column;justify-content:center;padding:96px max(5vw,16px) 70px}
+.hero h1{font:900 clamp(50px,9vw,128px)/.9 Archivo;font-stretch:125%;margin:0 0 22px;letter-spacing:-.025em}
+.hero h1 em{font-style:normal;color:var(--hot)}
+.hero h1 small{display:block;margin-top:14px;color:var(--hot2);font:700 clamp(20px,3vw,36px)/1.1 Inter;letter-spacing:0}
+.hero p{font-size:clamp(17px,1.6vw,20px);color:#cfc7bd;max-width:42ch;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+.forge{display:flex;gap:6px;max-width:500px;border:1px solid #3a2f27;border-radius:14px;padding:6px;background:rgba(10,8,7,.7);backdrop-filter:blur(6px)}
+.forge:focus-within{border-color:var(--hot)}
+.forge input{flex:1;font:16px Inter;color:var(--ink);background:none;border:0;outline:0;padding:8px 12px;min-height:44px}
+.forge button{border:0;border-radius:10px;background:#211913;color:var(--ink);font:600 15px Inter;padding:0 16px;cursor:pointer;min-height:44px}
+.forge button:hover{background:var(--hot);color:#160800}
+.fhint{font-size:13px;color:var(--mute);margin-top:8px}
+.sd{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:grid;justify-items:center;gap:8px;font:600 12px Inter;color:var(--mute)}
+.sd i{width:1px;height:46px;background:linear-gradient(var(--hot),transparent);animation:drip 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@media(max-width:860px){.hero .wrap{justify-content:flex-end;padding-bottom:96px;position:relative}.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(0,0,0,.82) 62%)}.sd{display:none}}
+</style>
+<section class="hero" id="top"><div class="wrap">
+<span class="eyebrow">Building Tomorrow's Solutions Today</span>
+<h1 data-split>VEIXON<small>Softwares Pvt. Ltd.</small></h1>
+<p class="fade">We deliver cutting-edge products and services to transform your business and drive sustainable growth through innovation and technology.</p>
+<div class="cta fade"><a class="btn" href="#contact" data-mag>Get started</a><a class="btn ghost" href="#services" data-mag>Explore services</a></div>
+<form class="forge fade" id="ff"><input id="idea" maxlength="60" placeholder="What are you building?" aria-label="Your idea" autocomplete="off"><button type="submit">Forge it</button></form>
+<div class="fhint fade" id="fhint">Type your idea, then scroll. We'll forge it in front of you.</div>
+</div><div class="sd"><i></i>Scroll to forge</div></section>
+
+<style>
+.mani{position:relative;z-index:2;height:240vh}
+.mani .st{position:sticky;top:0;height:100vh;display:grid;place-items:center start;padding:0 max(5vw,16px)}
+.mani p{font:800 clamp(30px,5.2vw,72px)/1.08 Archivo;font-stretch:125%;max-width:16ch;margin:0;text-wrap:balance}
+.mani p span{color:#2e241d;transition:color .25s}
+.mani p span.on{color:var(--ink)}.mani p span.on.h{color:var(--hot)}
+</style>
+<section class="mani" id="mani"><div class="st"><p id="mtext">Every product starts as a spark. We melt it down, draw it up, build it out and launch it. That's the forge.</p></div></section>
+
+<style>
+.forgeS{position:relative;z-index:2;height:460vh}
+.forgeS .st{position:sticky;top:0;height:100vh;display:flex;align-items:center;padding:0 max(5vw,16px)}
+.fcol{width:min(460px,100%)}
+.fsteps{position:relative;height:250px;margin-top:22px}
+.fstep{position:absolute;inset:0;opacity:0;transform:translateY(30px);transition:opacity .5s,transform .5s}
+.fstep.on{opacity:1;transform:none}
+.fstep small{display:block;color:var(--hot2);font:700 13px Inter;margin-bottom:10px}
+.fstep h3{font:900 clamp(40px,6vw,76px)/.95 Archivo;font-stretch:125%;margin:0 0 14px}
+.fstep p{margin:0;color:#cfc7bd;font-size:17px;max-width:38ch}
+.frail{display:flex;gap:8px;margin-top:8px}
+.frail i{flex:1;height:3px;background:#2a211b;border-radius:2px;overflow:hidden}
+.frail i b{display:block;height:100%;width:0;background:var(--hot)}
+.fname{font:600 13px Inter;color:var(--mute);margin-top:16px}
+@media(max-width:860px){.forgeS .st{align-items:flex-end;padding-bottom:40px}.fcol{background:rgba(0,0,0,.72);backdrop-filter:blur(8px);padding:18px;border-radius:14px;border:1px solid var(--line)}.fsteps{height:200px}}
+</style>
+<section class="forgeS" id="forge"><div class="st"><div class="fcol">
+<span class="eyebrow">How we work</span>
+<div class="frail" id="frail"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+<div class="fsteps" id="fsteps">
+<div class="fstep on"><small>Stage one · Understand</small><h3>Spark</h3><p>We dig into the idea with you: who it's for, why now, and what success looks like.</p></div>
+<div class="fstep"><small>Stage two · Plan</small><h3>Blueprint</h3><p>Flows, screens and architecture drawn up before a line of code, so everyone sees the same product.</p></div>
+<div class="fstep"><small>Stage three · Make</small><h3>Build</h3><p>Design, development, AI and integrations come together in short cycles you can test.</p></div>
+<div class="fstep"><small>Stage four · Ship</small><h3>Launch</h3><p>We ship, tune performance and stay on to help you scale what's working.</p></div>
+</div>
+<div class="fname" id="fname">Now forging: YourApp</div>
+</div></div></section>
+
+<style>
+.prodS{position:relative;z-index:2;height:340vh;background:linear-gradient(transparent 0,rgba(0,0,0,.94) 6%)}
+.prodS .st{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.prodS .hd{padding:0 max(5vw,16px);display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}
+.prodS .hd h2{margin:0}
+.pcount{font:800 15px Inter;color:var(--mute);white-space:nowrap}
+.track{display:flex;gap:28px;padding:0 max(5vw,16px);width:max-content;will-change:transform}
+.pan{flex:none;width:min(1060px,86vw);height:min(62vh,560px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center;border:1px solid var(--line);border-radius:24px;padding:clamp(22px,4vw,52px);background:radial-gradient(ellipse at 80% 20%,#1d1008,#0a0706 60%)}
+.pan .stt{display:inline-block;font:600 12px Inter;padding:6px 12px;border-radius:99px;background:rgba(255,106,0,.12);color:var(--hot2);margin-bottom:22px}
+.pan h3{font:900 clamp(30px,4.4vw,56px)/.98 Archivo;font-stretch:125%;margin:0 0 16px}
+.pan p{color:#cfc7bd;margin:0 0 26px;max-width:40ch}
+.mock{perspective:1200px;height:100%;display:grid;place-items:center}
+.mk{width:100%;max-width:460px;aspect-ratio:4/3;border-radius:16px;background:#0e0c0b;border:1px solid #3a2c22;box-shadow:0 40px 80px rgba(0,0,0,.6);padding:18px;will-change:transform;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.mk .tb{display:flex;align-items:center;gap:6px;font:700 13px Inter;color:var(--hot2)}.mk .tb i{width:8px;height:8px;border-radius:50%;background:#3a2c22}
+.bars{flex:1;display:flex;align-items:flex-end;gap:8px;padding-top:10px}
+.bars b{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(var(--hot),#7a3300)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kpis div{background:#191512;border-radius:8px;padding:8px 10px;font-size:11px;color:var(--mute)}.kpis b{display:block;font:800 18px Archivo;color:var(--ink)}
+.bub{max-width:80%;padding:8px 12px;border-radius:12px;font-size:13px;background:#1b1714;color:#ddd5cb}.bub.me{align-self:flex-end;background:var(--hot);color:#160800}
+.lnch{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:end}
+.lnch div{border-radius:8px;background:#191512;padding:10px;font:600 12px Inter;color:var(--mute);display:grid;gap:6px}
+.lnch div i{display:block;height:6px;border-radius:3px;background:#3a2c22}.lnch div.d i{background:var(--hot)}
+.mnote{font-size:12px;color:#7d746b;margin-top:-4px}
+@media(max-width:860px){.pan{grid-template-columns:minmax(0,1fr);height:auto;min-height:68vh}.mock{height:220px}.mk{max-width:320px}.prodS .hd{flex-direction:column;align-items:flex-start}}
+</style>
+<section class="prodS" id="products"><div class="st">
+<div class="hd"><div><span class="eyebrow">Our products</span><h2 data-split>Built in our own forge.</h2></div><span class="pcount" id="pcount">1 / 3</span></div>
+<div class="track" id="track">
+<article class="pan"><div><span class="stt">Upcoming product</span><h3>VEIXON Decisions</h3><p>An AI powered business intelligence platform specifically engineered for SMBs.</p><a class="btn" href="#contact" data-subj="VEIXON Decisions waitlist" data-mag>Join the waitlist</a></div>
+<div class="mock"><div class="mk"><div class="tb"><i></i><i></i><i></i>&nbsp;Decisions</div><div class="kpis"><div>Revenue<b>₹4.2L</b></div><div>Orders<b>1,284</b></div><div>Growth<b>+18%</b></div></div><div class="bars"><b style="height:35%"></b><b style="height:55%"></b><b style="height:45%"></b><b style="height:70%"></b><b style="height:60%"></b><b style="height:85%"></b><b style="height:95%"></b></div><div class="mnote">Illustrative preview</div></div></div></article>
+<article class="pan"><div><span class="stt">In development</span><h3>VEIXON Co-Founder</h3><p>An AI co-founder platform to help entrepreneurs build and scale their ventures.</p><a class="btn" href="#contact" data-subj="VEIXON Co-Founder waitlist" data-mag>Join the waitlist</a></div>
+<div class="mock"><div class="mk"><div class="tb"><i></i><i></i><i></i>&nbsp;Co-Founder</div><div class="bub me">Should we launch in Hyderabad first?</div><div class="bub">Start with a two-week pilot there and track repeat orders before you expand.</div><div class="bub me">Draft the plan.</div><div class="bub">Done: five steps with owners and dates, added to your roadmap.</div></div></div></article>
+<article class="pan"><div><span class="stt">Launching soon</span><h3>DayZero Foundry</h3><p>A launchpad for founders to turn ideas into products from day zero.</p><a class="btn" href="#contact" data-subj="DayZero Foundry" data-mag>Apply as a founder</a></div>
+<div class="mock"><div class="mk"><div class="tb"><i></i><i></i><i></i>&nbsp;Foundry</div><div class="kpis"><div>Stage<b>Build</b></div><div>Week<b>6</b></div><div>Launch<b>Day 0</b></div></div><div class="lnch"><div class="d">Spark<i></i></div><div class="d">Blueprint<i></i></div><div class="d">Build<i></i></div><div>Launch<i></i></div></div></div></div></article>
+</div></div></section>
+
+<style>
+.svS{background:rgba(0,0,0,.94)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:52px}
+.svcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;perspective:1400px}
+.svc{position:relative;border:1px solid var(--line);border-radius:18px;padding:32px 28px;background:var(--card);overflow:hidden;transform-origin:top center}
+.svc::before{content:'';position:absolute;inset:0;background:radial-gradient(260px circle at var(--x,50%) var(--y,0%),rgba(255,106,0,.16),transparent 70%);opacity:0;transition:opacity .3s}
+.svc:hover::before{opacity:1}.svc:hover{border-color:#4a3526}
+.svc i{position:relative;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:rgba(255,106,0,.1);margin-bottom:26px}
+.svc i svg{width:26px;height:26px;stroke:var(--hot2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.svc h3{position:relative;font:700 22px/1.2 Archivo;font-stretch:112%;margin:0 0 8px}
+.svc p{position:relative;margin:0;color:var(--mute);font-size:15px}
+@media(max-width:900px){.sec-head{grid-template-columns:minmax(0,1fr)}.svcs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.svcs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band svS" id="services"><div class="wrap">
+<div class="sec-head"><div><span class="eyebrow">Our services</span><h2 data-split>Everything it takes to ship.</h2></div><p class="lede fade">Comprehensive services to support your business at every stage of growth.</p></div>
+<div class="svcs" id="svcs"></div>
+</div></section>
+
+<style>
+.mqs{position:relative;z-index:2;background:#000;padding:40px 0;overflow:hidden}
+.mq{background:var(--hot);color:#160800;overflow:hidden;padding:18px 0;transform:rotate(-2deg) scale(1.05)}
+.mq .row{display:flex;gap:40px;white-space:nowrap;width:max-content;font:900 clamp(26px,4vw,48px)/1 Archivo;font-stretch:125%;will-change:transform}
+.mq .row span::after{content:'✦';margin-left:40px}
+.mq.b{background:#15100c;color:var(--ink);transform:rotate(2deg) scale(1.05);margin-top:-14px}
+</style>
+<div class="mqs" aria-hidden="true"><div class="mq"><div class="row" id="mq1"></div></div><div class="mq b"><div class="row" id="mq2"></div></div></div>
+
+<style>
+.stats{position:relative;z-index:2;background:#000;padding:clamp(40px,6vw,80px) max(5vw,16px)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats div{padding:32px 20px;border-left:1px solid var(--line)}.stats div:first-child{border-left:0}
+.stats em{font-style:normal}
+.stats b{display:block;font:900 clamp(48px,7vw,96px)/.9 Archivo;font-stretch:125%;color:var(--ink);margin-bottom:10px}
+.stats b sup{font-size:.4em;color:var(--hot);vertical-align:top;margin-left:4px}
+.stats span{color:var(--mute);font-size:15px}
+@media(max-width:760px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}}
+</style>
+<section class="stats" aria-label="VEIXON in numbers"><div class="wrap">
+<div><b><em class="cnt" data-n="3">3</em></b><span>Products in the forge</span></div>
+<div><b><em class="cnt" data-n="6">6</em></b><span>Services for growing teams</span></div>
+<div><b><em class="cnt" data-n="6">6</em></b><span>People behind VEIXON</span></div>
+<div><b>Day<sup>0</sup></b><span>Where every project starts</span></div>
+</div></section>
+
+<style>
+.tmS{background:#000}
+.crew{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;perspective:1200px}
+.ph{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#241911,#0c0907);border:1px solid var(--line);margin-bottom:12px;transition:transform .2s}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .4s,transform .5s}
+.mem:hover .ph img{filter:none;transform:scale(1.05)}
+.ph b{position:absolute;inset:0;display:grid;place-items:center;font:900 42px Archivo;font-stretch:125%;color:#5a4232}
+.ph::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(255,106,0,.25));opacity:0;transition:opacity .3s}
+.mem:hover .ph::after{opacity:1}
+.mem h3{font:700 17px/1.25 Inter;margin:0}
+.sub{font:800 clamp(22px,2.6vw,30px)/1.1 Archivo;font-stretch:125%;margin:8px 0 22px;display:flex;align-items:center;gap:16px}.sub::after{content:'';flex:1;height:1px;background:var(--line)}
+.leaders{grid-template-columns:repeat(2,minmax(0,340px))!important;margin-bottom:56px}.leaders .mem h3{font-size:22px;font-family:Archivo;font-stretch:112%}.leaders .mem span{font-size:15px}
+#crew{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:560px){.leaders{grid-template-columns:repeat(2,minmax(0,1fr))!important}#crew{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mem span{font-size:14px;color:var(--mute)}.mem.lead span{color:var(--hot2)}
+@media(max-width:1000px){.crew{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.crew{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band tmS" id="team"><div class="wrap">
+<div class="sec-head"><div><span class="eyebrow">Our team</span><h2 data-split>The crew behind the forge.</h2></div><p class="lede fade">Engineers, designers and builders from Hyderabad, working together on every product we ship.</p></div>
+<h3 class="sub">Our leaders</h3>
+<div class="leaders crew" id="leaders"></div>
+<h3 class="sub">Crew</h3>
+<div class="crew" id="crew"></div>
+</div></section>
+
+<style>
+.ctS{background:radial-gradient(ellipse at 50% 120%,#3a1600 0,#000 60%)}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,6vw,88px)}
+.ctS h2{font-size:clamp(40px,6vw,80px)}
+.dl{display:grid;margin-top:32px}
+.dl a,.dl div{display:flex;gap:14px;align-items:center;padding:16px 0;border-top:1px solid var(--line);text-decoration:none;font-size:17px;overflow-wrap:anywhere}
+.dl small{display:block;color:var(--mute);font-size:13px}
+.dl i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:rgba(255,106,0,.1)}
+.dl svg{width:20px;height:20px;stroke:var(--hot2);fill:none;stroke-width:1.8;stroke-linejoin:round}
+form.cf{display:grid;gap:14px;background:rgba(15,12,10,.9);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,34px)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.cf label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.cf input,.cf textarea{font:16px Inter;color:var(--ink);background:#080605;border:1px solid #2e2620;border-radius:10px;padding:12px 14px;min-height:46px}
+.cf textarea{min-height:140px;resize:vertical}
+.cf input:focus,.cf textarea:focus{outline:2px solid var(--hot);border-color:transparent}
+#ok{min-height:1.4em;margin:0;font-size:14px;color:var(--mute)}
+.cf .btn{position:relative;overflow:visible}
+.emb{position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:50%;background:var(--hot2);pointer-events:none;animation:emb .9s ease-out forwards}
+@keyframes emb{to{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
+@media(max-width:860px){.contact,.row2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band ctS" id="contact"><div class="wrap contact">
+<div><span class="eyebrow">Get in touch</span><h2 data-split>Let's forge something.</h2><p class="lede fade">We'd love to hear from you. Reach out to us with any inquiries or collaborations.</p>
+<div class="dl fade">
+<a href="tel:+919618587055"><i><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg></i><span><small>Phone</small>+91 96185 87055</span></a>
+<a href="mailto:abhinavrishisaka@gmail.com"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></i><span><small>Email</small>abhinavrishisaka@gmail.com</span></a>
+<div><i><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11a7 7 0 0114 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><span><small>Location</small>Hyderabad, Telangana, India</span></div>
+</div></div>
+<form class="cf fade" id="cf" novalidate>
+<div class="row2"><label>Name<input id="n1" autocomplete="name" required></label><label>Email<input id="e1" type="email" autocomplete="email" required></label></div>
+<label>Subject<input id="s1"></label>
+<label>Message<textarea id="m1" required></textarea></label>
+<div><button class="btn" type="submit" data-mag>Send message</button></div>
+<p id="ok" role="status"></p>
+</form>
+</div></section>
+
+<style>
+footer{position:relative;z-index:2;background:#000;border-top:1px solid var(--line);padding:40px max(5vw,16px) 0;overflow:hidden}
+footer .fr{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-between;max-width:1240px;margin:0 auto}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 24px}
+footer a{text-decoration:none;color:var(--mute);font-size:15px}footer a:hover{color:var(--ink)}
+.giant{font:900 clamp(40px,14vw,260px)/.8 Archivo;font-stretch:125%;letter-spacing:-.04em;text-align:center;white-space:nowrap;margin:40px 0 0;padding-bottom:.04em;color:transparent;-webkit-text-stroke:1px #4a3526;background:linear-gradient(0deg,var(--hot) 0 var(--fill,0%),transparent var(--fill,0%));-webkit-background-clip:text;background-clip:text}
+.copy{max-width:1240px;margin:0 auto;border-top:1px solid var(--line);padding:18px 0 22px;color:var(--mute);font-size:14px}
+</style>
+<footer>
+<div class="fr"><nav aria-label="Footer"><a href="#forge">Process</a><a href="#products">Products</a><a href="#services">Services</a><a href="#team">Team</a><a href="#contact">Contact</a></nav>
+<div style="display:flex;flex-wrap:wrap;gap:6px 24px"><a href="tel:+919618587055">+91 96185 87055</a><a href="mailto:abhinavrishisaka@gmail.com">abhinavrishisaka@gmail.com</a></div></div>
+<div class="giant" id="giant" role="link" tabindex="0">VEIXON</div>
+<div class="copy">© 2026 VEIXON Softwares Pvt. Ltd. All rights reserved. Hyderabad, Telangana, India.</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),$$=s=>[...document.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),sm=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
+const hasG=!!(window.gsap&&window.ScrollTrigger);
+
+const ICON={code:'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>',pen:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',bolt:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',plug:'<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 01-12 0zM12 17v4"/>',users:'<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0112 0M16 5a3 3 0 010 6M21 20a6 6 0 00-4-5.6"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0012 3z"/>'};
+const SVC=[['code','Custom Development','Tailored software solutions built from the ground up to meet your unique business requirements.'],['pen','UI/UX Design','Beautiful, intuitive designs that enhance user experience and drive engagement.'],['bolt','Performance Optimization','Boost your application speed and efficiency with our optimization expertise.'],['plug','System Integration','Seamless integration of new systems with your existing infrastructure.'],['users','Team Augmentation','Expand your team with expert developers and designers on demand.'],['bulb','Consulting','Strategic guidance to modernize your tech stack and accelerate growth.']];
+$('svcs').innerHTML=SVC.map(([i,t,d])=>`<article class="svc"><i><svg viewBox="0 0 24 24">${ICON[i]}</svg></i><h3>${t}</h3><p>${d}</p></article>`).join('');
+const LEAD=[['S Abhinav Rishi','Founder & CEO, CTO','Abhinav.png','center 15%'],['Sai Siddardh','Co-Founder & Managing Director','siddardha.png','75% 10%']];
+const CREW=[['Dharaneesh Anapureddy','Manager & HR','Dharaneesh.jpeg','center 25%'],['Suhas','Team','suhas.png','center 10%'],['Sreeshith','Team','sreeshith.png','center 10%'],['Arjun J','Team','ARJUN.png','center 10%']];
+const ini=n=>n.replace(/[^A-Za-z ]/g,'').split(' ').filter(Boolean).slice(-2).map(w=>w[0]).join('');
+const card=(lead)=>([n,r,f,pos])=>`<article class="mem${lead||r!=='Team'?' lead':''}"><div class="ph" data-tilt><b>${ini(n)}</b>${f?`<img src="team/${f}" alt="${n}" loading="lazy" style="object-position:${pos}" onerror="this.remove()">`:''}</div><h3>${n}</h3><span>${r==='Team'?'VEIXON crew':r}</span></article>`;
+$('leaders').innerHTML=LEAD.map(card(1)).join('');
+$('crew').innerHTML=CREW.map(card(0)).join('');
+const MQ1=['Custom Development','UI/UX Design','Performance Optimization','System Integration','Team Augmentation','Consulting'],MQ2=['VEIXON Decisions','VEIXON Co-Founder','DayZero Foundry','Innovate','Transform','Day zero starts now'];
+$('mq1').innerHTML=[...MQ1,...MQ1,...MQ1].map(s=>`<span>${s}</span>`).join('');$('mq2').innerHTML=[...MQ2,...MQ2,...MQ2].map(s=>`<span>${s}</span>`).join('');
+const mt=$('mtext');mt.innerHTML=mt.textContent.split(' ').map(w=>`<span class="${/spark|forge|launch/i.test(w)?'h':''}">${w}</span>`).join(' ');const mspans=[...mt.children];
+
+$$('[data-split]').forEach(h=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}const w=document.createElement('span');w.className='w';const i=document.createElement('i');i.textContent=p;w.appendChild(i);f.appendChild(w)});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName==='EM'){const w=document.createElement('span');w.className='w';const i=document.createElement('i');c.replaceWith(w);w.appendChild(i);i.appendChild(c)}})};walk(h)});
+
+const nav=$('nav');
+$('burger').onclick=()=>{const o=nav.classList.toggle('open');$('burger').setAttribute('aria-expanded',o)};
+$('links').onclick=e=>{if(e.target.closest('a'))nav.classList.remove('open')};
+$$('[data-subj]').forEach(a=>a.addEventListener('click',()=>{$('s1').value=a.dataset.subj}));
+$('cf').onsubmit=e=>{e.preventDefault();const ok=$('ok');if(!$('n1').value.trim()||!/^\S+@\S+\.\S+$/.test($('e1').value.trim())||!$('m1').value.trim()){ok.textContent='Please add your name, a valid email and a message.';return}const sub=$('s1').value.trim()||'New enquiry from veixon.com',body=`Name: ${$('n1').value.trim()}\nEmail: ${$('e1').value.trim()}\n\n${$('m1').value.trim()}`;location.href=`mailto:abhinavrishisaka@gmail.com?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`;ok.textContent='Opening your email app with the message ready to send. If nothing opens, email abhinavrishisaka@gmail.com.';if(!still){const b=$('cf').querySelector('.btn');for(let i=0;i<26;i++){const d=document.createElement('i');d.className='emb';const a=Math.random()*6.283,r=50+Math.random()*90;d.style.setProperty('--dx',Math.cos(a)*r+'px');d.style.setProperty('--dy',Math.sin(a)*r-40+'px');d.style.animationDelay=Math.random()*.15+'s';b.appendChild(d);setTimeout(()=>d.remove(),1200)}}};
+
+let lenis=null;
+if(!still&&window.Lenis){try{lenis=new Lenis({lerp:.09,smoothWheel:true});document.documentElement.classList.add('lenis')}catch(e){lenis=null}}
+const goTo=t=>{if(t===0){lenis?lenis.scrollTo(0,{duration:1.6}):scrollTo({top:0,behavior:still?'auto':'smooth'});return}const el=typeof t==='string'?document.querySelector(t):t;if(!el)return;lenis?lenis.scrollTo(el,{duration:1.6}):el.scrollIntoView({behavior:still?'auto':'smooth'})};
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');if(h.length>1&&document.querySelector(h)){e.preventDefault();goTo(h==='#top'?0:h)}}));
+
+$('giant').addEventListener('click',()=>goTo(0));$('giant').addEventListener('keydown',e=>{if(e.key==='Enter')goTo(0)});
+let px=innerWidth/2,py=innerHeight/2,rx=px,ry=py,mx=0,my=0;
+addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;mx=px/innerWidth-.5;my=py/innerHeight-.5});
+if(fine&&!still){$$('[data-mag]').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('pointerleave',()=>{b.style.transform=''})});
+$$('[data-tilt]').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg)`});c.addEventListener('pointerleave',()=>{c.style.transform=''})});
+$$('.svc').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}))}
+
+if(hasG&&!still){gsap.registerPlugin(ScrollTrigger);
+if(lenis){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+$$('[data-split]').forEach(h=>{if(h.closest('.hero'))return;gsap.from(h.querySelectorAll('.w>i'),{yPercent:115,rotate:4,duration:1.1,ease:'expo.out',stagger:.06,scrollTrigger:{trigger:h,start:'top 88%'}})});
+$$('.fade').forEach(el=>{if(el.closest('.hero'))return;gsap.from(el,{y:40,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%'}})});
+gsap.from('.svc',{rotateX:-75,y:80,opacity:0,duration:1.1,ease:'expo.out',stagger:.09,scrollTrigger:{trigger:'#svcs',start:'top 82%'}});
+const CH='VEIXON#*01/<>';const scr=el=>{const fin=el.textContent;let f=0;const tot=fin.length*2+8;const it=setInterval(()=>{f++;el.textContent=fin.split('').map((c,i)=>c===' '?' ':i<f/2-3?c:CH[Math.floor(Math.random()*CH.length)]).join('');if(f>=tot){clearInterval(it);el.textContent=fin}},28)};
+$$('.eyebrow').forEach(el=>ScrollTrigger.create({trigger:el,start:'top 90%',once:true,onEnter:()=>scr(el)}));
+$$('.cnt').forEach(el=>{const n=+el.dataset.n,o={v:0};el.textContent='0';gsap.to(o,{v:n,duration:1.8,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'},onUpdate:()=>{el.textContent=Math.round(o.v)}})});
+const ips=$$('.svc i svg *');ips.forEach(e=>{e.setAttribute('pathLength','1')});gsap.set(ips,{strokeDasharray:1,strokeDashoffset:1});gsap.to(ips,{strokeDashoffset:0,duration:1.4,ease:'power2.inOut',stagger:.04,delay:.3,scrollTrigger:{trigger:'#svcs',start:'top 82%'}});
+gsap.from('.stats div',{y:60,opacity:0,duration:1,ease:'expo.out',stagger:.1,scrollTrigger:{trigger:'.stats',start:'top 85%'}});
+gsap.from('#leaders .mem',{clipPath:'inset(100% 0 0 0)',y:60,duration:1.1,ease:'expo.out',stagger:.1,scrollTrigger:{trigger:'#leaders',start:'top 85%'}});gsap.from('#crew .mem',{clipPath:'inset(100% 0 0 0)',y:60,duration:1.1,ease:'expo.out',stagger:.07,scrollTrigger:{trigger:'#crew',start:'top 88%'}});
+}else if(lenis){const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
+
+$('lw').innerHTML='VEIXON'.split('').map(c=>`<span>${c}</span>`).join('');
+const heroIn=()=>{if(!hasG||still)return;gsap.from('.hero .w>i',{yPercent:120,duration:1.3,ease:'expo.out',stagger:.08});gsap.from('.hero .fade',{y:30,opacity:0,duration:1,ease:'power3.out',stagger:.1,delay:.35})};
+if(hasG&&!still){document.documentElement.style.overflow='hidden';lenis&&lenis.stop();const o={p:0};const lsp=$$('#lw span');
+gsap.timeline().to(o,{p:100,duration:1.9,ease:'power2.inOut',onUpdate:()=>{const v=Math.round(o.p);$('lp').textContent=v+'%';$('lb').style.width=v+'%';lsp.forEach((s,i)=>s.classList.toggle('hot',v>=(i+1)*100/7))}})
+.to(lsp,{yPercent:-110,opacity:0,stagger:.04,duration:.5,ease:'power3.in'},'+=.15')
+.to('#load',{clipPath:'inset(0 0 100% 0)',duration:1,ease:'expo.inOut',onStart:heroIn},'-=.15')
+.add(()=>{$('load').remove();document.documentElement.style.overflow='';lenis&&lenis.start();ScrollTrigger.refresh()})}
+else $('load').remove();
+
+const STOP=new Set(['a','an','the','for','of','to','and','app','platform','with','in','on','that','my','our','who','which']);
+const capw=w=>w.charAt(0).toUpperCase()+w.slice(1).toLowerCase();
+let app='YourApp',redraw=()=>{};
+$('ff').onsubmit=e=>{e.preventDefault();const v=$('idea').value.trim();const words=(v||'Coffee for night owls').replace(/[^\p{L}\p{N}\s-]/gu,'').split(/\s+/).filter(x=>x&&!STOP.has(x.toLowerCase()));app=(words.slice(0,2).map(capw).join('')||'DayZero').slice(0,16);redraw();
+$('fname').textContent='Now forging: '+app;$('fhint').textContent=`Forging ${app}. Keep scrolling to watch it come to life.`;$('s1').value='Idea: '+app;$('m1').value=v?`I want to build: ${v}`:'';goTo('#mani')};
+
+const dots=[...$('dots').children],secs=dots.map(a=>document.querySelector(a.getAttribute('href'))),sprog=$('sprog'),h1=document.querySelector('.hero h1'),hp=document.querySelector('.hero p');let lastDot=-1;
+const mani=$('mani'),fS=$('forge'),pS=$('products'),track=$('track'),pans=[...track.children],steps=[...$('fsteps').children],rail=[...$('frail').querySelectorAll('b')],giant=$('giant'),mq1=$('mq1'),mq2=$('mq2');
+const prog=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/(r.height-innerHeight))};
+let mqx=0,lastStep=0,vel=0,prevY=scrollY,lastY=0;
+const dom=()=>{const y=scrollY;vel+=((y-prevY)-vel)*.2;prevY=y;
+nav.classList.toggle('solid',y>40);sprog.style.transform=`scaleX(${clamp(y/(document.documentElement.scrollHeight-innerHeight))})`;
+let di=0;secs.forEach((sx,i)=>{if(sx&&sx.getBoundingClientRect().top<=innerHeight*.5)di=i});if(di!==lastDot){lastDot=di;dots.forEach((d,i)=>d.classList.toggle('on',i===di))}
+if(y<innerHeight&&!still){h1.style.transform=`translate3d(${-mx*30}px,${-my*18+y*.15}px,0)`;hp.style.transform=`translate3d(${-mx*14}px,${-my*8}px,0)`}if(!nav.classList.contains('open'))nav.classList.toggle('hide',y>lastY+1&&y>600);if(Math.abs(y-lastY)>1)lastY=y;
+const mp=prog(mani),lit=Math.floor(mp*1.15*mspans.length);mspans.forEach((s,i)=>s.classList.toggle('on',i<lit));
+const fp=prog(fS),k=Math.min(3,Math.floor(fp*4));if(k!==lastStep){lastStep=k;steps.forEach((s,i)=>s.classList.toggle('on',i===k))}rail.forEach((b,i)=>b.style.width=clamp(fp*4-i)*100+'%');
+const pp=prog(pS),maxX=Math.max(0,track.scrollWidth-innerWidth);track.style.transform=`translate3d(${-pp*maxX}px,0,0)`;$('pcount').textContent=`${Math.min(3,Math.floor(pp*2.99)+1)} / 3`;
+pans.forEach(p=>{const r=p.getBoundingClientRect(),c=(r.left+r.width/2)/innerWidth-.5,mk=p.querySelector('.mk');mk.style.transform=`rotateY(${-c*40}deg) rotateX(${8-Math.abs(c)*8}deg) translateZ(${-Math.abs(c)*120}px)`;p.style.transform=`scale(${1-Math.min(.5,Math.abs(c))*.12})`;p.style.opacity=(1-Math.min(.5,Math.abs(c))*.9).toFixed(3)});
+if(!still){mqx-=1+Math.abs(vel)*.25;const w1=mq1.scrollWidth/3;if(-mqx>w1)mqx+=w1;mq1.style.transform=`translate3d(${mqx}px,0,0) skewX(${clamp(-vel*.3,-12,12)}deg)`;mq2.style.transform=`translate3d(${-w1-mqx}px,0,0) skewX(${clamp(vel*.3,-12,12)}deg)`}
+const gr=giant.getBoundingClientRect();giant.style.setProperty('--fill',clamp((innerHeight-gr.top)/(gr.height+innerHeight*.35))*100+'%');
+};
+
+const cv=$('gl');let R=null;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){}
+let render3d=()=>{};
+if(R){
+R.setPixelRatio(Math.min(devicePixelRatio,1.6));R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;
+const S=new THREE.Scene();S.fog=new THREE.FogExp2(0,.03);
+const cam=new THREE.PerspectiveCamera(42,1,.1,200);
+S.add(new THREE.AmbientLight(0xffffff,.25));const dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(4,8,6);S.add(dl);
+const world=new THREE.Group();S.add(world);
+const fire=new THREE.PointLight(0xff6a00,3,14);world.add(fire);
+const dot=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'#fff');gr.addColorStop(.35,'rgba(255,255,255,.6)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+const fur=new THREE.Group();fur.position.y=-1.4;world.add(fur);
+const metal=new THREE.MeshStandardMaterial({color:0x2a2420,roughness:.55,metalness:.8,side:THREE.DoubleSide,transparent:true});
+fur.add(new THREE.Mesh(new THREE.CylinderGeometry(2.3,1.7,2.4,48,1,true),metal));
+const rim=new THREE.Mesh(new THREE.TorusGeometry(2.3,.12,16,64),metal);rim.rotation.x=Math.PI/2;rim.position.y=1.2;fur.add(rim);
+const lava=new THREE.Mesh(new THREE.CircleGeometry(2.15,64),new THREE.MeshBasicMaterial({color:new THREE.Color(4,1.3,.2),toneMapped:false,transparent:true}));lava.rotation.x=-Math.PI/2;lava.position.y=.85;fur.add(lava);
+const grid=new THREE.GridHelper(40,80,0x3a6a90,0x1a2c3a);grid.position.y=-2.6;grid.material.transparent=true;grid.material.opacity=0;world.add(grid);
+const EN=260,eg=new THREE.BufferGeometry(),ep=new Float32Array(EN*3),ev=[];
+for(let i=0;i<EN;i++){ep[i*3]=(Math.random()-.5)*6;ep[i*3+1]=-1+Math.random()*8;ep[i*3+2]=(Math.random()-.5)*5;ev.push(.6+Math.random()*1.4)}
+eg.setAttribute('position',new THREE.BufferAttribute(ep,3));const emb=new THREE.Points(eg,new THREE.PointsMaterial({size:.09,map:dot,color:new THREE.Color(3,1.2,.3),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));world.add(emb);
+
+const BN=420,bg=new THREE.BufferGeometry(),bpos=new Float32Array(BN*3),bvel=new Float32Array(BN*3);let blife=0;
+bg.setAttribute('position',new THREE.BufferAttribute(bpos,3));const bm=new THREE.PointsMaterial({size:.08,map:dot,color:new THREE.Color(3.2,1.6,.5),transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false});const bpts=new THREE.Points(bg,bm);bpts.frustumCulled=false;world.add(bpts);
+const burst=(x,y)=>{for(let i=0;i<BN;i++){const u=Math.random()*2-1,t=Math.random()*6.283,s=Math.sqrt(1-u*u),v=.04+Math.random()*.12;bpos[i*3]=x;bpos[i*3+1]=y;bpos[i*3+2]=0;bvel[i*3]=s*Math.cos(t)*v;bvel[i*3+1]=u*v+.02;bvel[i*3+2]=s*Math.sin(t)*v}blife=1};
+const N=innerWidth<700?3000:6500,rnd=Math.random;
+const sph=(cx,cy,r)=>{const a=new Float32Array(N*3);for(let i=0;i<N;i++){const u=rnd()*2-1,t=rnd()*Math.PI*2,s=Math.sqrt(1-u*u),k=r*Math.cbrt(rnd());a[i*3]=cx+k*s*Math.cos(t);a[i*3+1]=cy+k*u;a[i*3+2]=k*s*Math.sin(t)}return a};
+const LX=-1.2,LY=1.6,LW=4.2,LH=2.6,PX=2.6,PY=1.2,PW=1.3,PH=2.6;
+const box=(x,y,w,h)=>[[x-w/2,y-h/2,x+w/2,y-h/2],[x+w/2,y-h/2,x+w/2,y+h/2],[x+w/2,y+h/2,x-w/2,y+h/2],[x-w/2,y+h/2,x-w/2,y-h/2]];
+const segs=[...box(LX,LY,LW,LH),[LX-LW/2+.12,LY+LH/2-.5,LX+LW/2-.12,LY+LH/2-.5],[LX-LW/2+1,LY+LH/2-.5,LX-LW/2+1,LY-LH/2+.12],...box(LX+.35,LY+.35,1.1,.7),...box(LX+1.6,LY+.35,1.1,.7),...box(LX+.95,LY-.6,2.4,.8),
+[LX-2.5,.25,LX+2.1,.25],[LX-2.3,.08,LX+1.9,.08],...box(PX,PY,PW,PH),...box(PX,PY+.55,PW-.3,.5),...box(PX,PY-.1,PW-.3,.5),...box(PX,PY-.75,PW-.3,.4)];
+const along=(list,j)=>{const Ls=list.map(s=>Math.hypot(s[2]-s[0],s[3]-s[1])),tot=Ls.reduce((a,b)=>a+b),a=new Float32Array(N*3);
+for(let i=0;i<N;i++){let u=rnd()*tot,k=0;while(k<Ls.length-1&&u>Ls[k]){u-=Ls[k];k++}const s=list[k],f=Math.min(1,u/Ls[k]);a[i*3]=s[0]+(s[2]-s[0])*f+(rnd()-.5)*j;a[i*3+1]=s[1]+(s[3]-s[1])*f+(rnd()-.5)*j;a[i*3+2]=(rnd()-.5)*j*2}return a};
+const rects=[[LX,LY,LW,LH],[LX-.2,.17,4.6,.17],[PX,PY,PW,PH]];
+const fill=()=>{const A=rects.map(r=>r[2]*r[3]),tot=A.reduce((a,b)=>a+b),a=new Float32Array(N*3);
+for(let i=0;i<N;i++){let u=rnd()*tot,k=0;while(k<A.length-1&&u>A[k]){u-=A[k];k++}const r=rects[k];a[i*3]=r[0]+(rnd()-.5)*r[2];a[i*3+1]=r[1]+(rnd()-.5)*r[3];a[i*3+2]=.08+rnd()*.05}return a};
+const rocket=()=>{const a=new Float32Array(N*3);for(let i=0;i<N;i++){const q=rnd(),t=rnd()*Math.PI*2;let x,y,z;
+if(q<.5){y=rnd()*3;x=Math.cos(t)*.55;z=Math.sin(t)*.55}else if(q<.66){const h=rnd();y=3+h*1.3;const r=.55*(1-h);x=Math.cos(t)*r;z=Math.sin(t)*r}
+else if(q<.76){const f=Math.floor(rnd()*3),ang=f*2.094,h=rnd(),w=rnd()*(1-h)*.7;y=h*1.1;x=Math.cos(ang)*(.55+w);z=Math.sin(ang)*(.55+w)}else{const d=rnd();y=-d*4;const r=.15+d*.9*rnd();x=Math.cos(t)*r;z=Math.sin(t)*r}
+a[i*3]=x;a[i*3+1]=y;a[i*3+2]=z}return a};
+const TG=[sph(0,4.4,1.25),sph(0,-.45,.45),along(segs,.025),fill(),rocket()];
+const pg=new THREE.BufferGeometry(),P=new Float32Array(N*3);P.set(TG[0]);pg.setAttribute('position',new THREE.BufferAttribute(P,3));
+const ph=new Float32Array(N);for(let i=0;i<N;i++)ph[i]=rnd()*6.28;
+const pm=new THREE.PointsMaterial({size:.055,map:dot,color:new THREE.Color(3,1.1,.25),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false});
+const pts=new THREE.Points(pg,pm);pts.frustumCulled=false;world.add(pts);
+
+const prod=new THREE.Group();world.add(prod);
+const ui=(w,h,phone)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
+const draw=()=>{g.fillStyle='#0e0d0c';g.fillRect(0,0,w,h);g.fillStyle='#ff6a00';g.fillRect(0,0,w,phone?110:80);g.fillStyle='#160800';g.font='800 40px Archivo, sans-serif';g.textBaseline='middle';g.fillText(app,phone?28:36,phone?62:42);
+if(!phone){g.fillStyle='#1a1816';g.fillRect(0,80,220,h-80);g.fillStyle='#3a3530';for(let i=0;i<6;i++)g.fillRect(28,120+i*58,150,18)}
+const ox=phone?24:250,cw=phone?w-48:(w-280)/2-12;
+for(let i=0;i<(phone?3:2);i++){const x=phone?ox:ox+i*(cw+24),y=phone?140+i*170:110;g.fillStyle='#1d1a17';g.fillRect(x,y,cw,phone?150:170);g.fillStyle='#ff8a33';g.font='700 26px Inter, sans-serif';g.fillText(['Orders','Users','Revenue'][i],x+20,y+34);g.fillStyle='#f4f1ec';g.font='800 46px Archivo, sans-serif';g.fillText(['1,284','8.2k','₹4.1L'][i],x+20,y+90)}
+if(!phone){g.strokeStyle='#ff6a00';g.lineWidth=5;g.beginPath();for(let i=0;i<=20;i++){const x=ox+i*((w-280)/20),y=h-70-Math.abs(Math.sin(i*.7))*120-i*6;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}
+g.fillStyle='#ff6a00';const bw=phone?w-48:220;g.fillRect(phone?24:w-bw-30,h-(phone?90:60),bw,phone?60:40);g.fillStyle='#160800';g.font='700 26px Inter, sans-serif';g.fillText('Get started',(phone?24:w-bw-30)+24,h-(phone?60:40))};
+const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;draw();return{t,redraw:()=>{draw();t.needsUpdate=true}}};
+const lt=ui(1024,634,false),ptx=ui(400,800,true);redraw=()=>{lt.redraw();ptx.redraw()};
+const dark=new THREE.MeshStandardMaterial({color:0x1b1918,roughness:.4,metalness:.7,transparent:true});
+const scr1=new THREE.MeshBasicMaterial({map:lt.t,transparent:true}),scr2=new THREE.MeshBasicMaterial({map:ptx.t,transparent:true});
+const mk=(geo,mat,x,y,z)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);prod.add(m);return m};
+mk(new THREE.BoxGeometry(LW+.15,LH+.15,.08),dark,LX,LY,0);mk(new THREE.PlaneGeometry(LW-.1,LH-.1),scr1,LX,LY,.045);mk(new THREE.BoxGeometry(4.6,.1,2.4),dark,LX-.2,.2,1.15);
+mk(new THREE.BoxGeometry(PW,PH,.12),dark,PX,PY,0);mk(new THREE.PlaneGeometry(PW-.1,PH-.12),scr2,PX,PY,.065);
+const prodMats=[dark,scr1,scr2];
+document.fonts&&document.fonts.ready.then(redraw);
+
+let comp=null;try{comp=new THREE.EffectComposer(R);comp.addPass(new THREE.RenderPass(S,cam));comp.addPass(new THREE.UnrealBloomPass(new THREE.Vector2(512,512),1,.6,.55))}catch(e){comp=null}
+let wide=true;const size=()=>{const w=innerWidth,h=innerHeight;R.setSize(w,h,false);comp&&comp.setSize(w,h);cam.aspect=w/h;wide=w>860;cam.fov=w<h?58:42;cam.updateProjectionMatrix()};size();addEventListener('resize',size);
+const hero=$('top');const BND=[[.04,.18,0,1],[.42,.52,1,2],[.62,.7,2,3],[.8,.86,3,4]];
+let qS=0,lastStage=0;const flash=$('flash');const BC=[[0,-.3],[.7,1.6],[.7,1.6],[0,1]];const ws=new THREE.Vector3(wide?5.2:0,wide?-.3:1.4,0),wsT=new THREE.Vector3();
+render3d=now=>{const time=now/1000;
+const qa=clamp(scrollY/(hero.offsetHeight+mani.offsetHeight-innerHeight))*.2,fr=fS.getBoundingClientRect(),fp=prog(fS);
+const qt=fr.top<=0?.2+.8*fp:qa;qS+=(qt-qS)*(still?1:.08);const q=qS;
+const pr=pS.getBoundingClientRect();cv.style.opacity=Math.max(.2,clamp(1-(innerHeight-pr.top)/innerHeight*1.2)).toFixed(3);
+let A=0,B=0,k=0;for(const b of BND){if(q<b[0]){A=B=b[2];k=0;break}if(q<=b[1]){A=b[2];B=b[3];k=sm(b[0],b[1],q);break}A=B=b[3];k=0}
+const ta=TG[A],tb=TG[B],amp=(A===1&&B===1)?.06:.015;
+for(let i=0;i<N;i++){const j=i*3,w=still?0:Math.sin(time*2+ph[i])*amp;P[j]=ta[j]+(tb[j]-ta[j])*k+w;P[j+1]=ta[j+1]+(tb[j+1]-ta[j+1])*k+w*.6;P[j+2]=ta[j+2]+(tb[j+2]-ta[j+2])*k}
+pg.attributes.position.needsUpdate=true;
+const rise=sm(.86,.99,q);pts.position.y=rise*rise*16+(A===0&&B===0&&!still?Math.sin(time*.8)*.15:0);pts.rotation.y=(A===0&&B<=1)?time*.15:(B===4?time*.4:0);
+const bp=sm(.4,.48,q)*(1-sm(.62,.7,q));pm.color.setRGB(3-1.6*bp,1.1+1.6*bp,.25+2.6*bp);
+pm.opacity=(1-sm(.62,.7,q)*.75+sm(.79,.84,q)*.75)*(1-sm(.97,1,q));pm.size=(A===1&&B===1?.075:.055)*(1+rise*.4);
+const pv=sm(.62,.7,q)*(1-sm(.79,.83,q));prodMats.forEach(mm=>mm.opacity=pv);prod.visible=pv>.01;
+const fv=1-sm(.42,.55,q);metal.opacity=fv;lava.material.opacity=fv;fur.visible=fv>.01;fur.position.y=-1.4-(1-fv)*2;
+grid.material.opacity=sm(.4,.5,q)*(1-sm(.68,.76,q))*.7;
+fire.intensity=(1.5+(A===1&&B===1?3.5:0)+(still?0:Math.sin(time*7)*.4))*fv+sm(.84,.9,q)*6*(1-sm(.96,1,q));fire.position.y=-.2+rise*12;
+for(let i=0;i<EN;i++){const j=i*3;ep[j+1]+=ev[i]*.012;if(ep[j+1]>7){ep[j+1]=-.6;ep[j]=(Math.random()-.5)*6;ep[j+2]=(Math.random()-.5)*5}}eg.attributes.position.needsUpdate=true;emb.position.y=rise*8;
+const stg=q<.4?0:q<.6?1:q<.8?2:3;if(stg!==lastStage){if(stg>lastStage&&!still)burst(BC[stg][0],BC[stg][1]);lastStage=stg}
+if(blife>0){blife-=.012;for(let i=0;i<BN;i++){const j=i*3;bpos[j]+=bvel[j];bpos[j+1]+=bvel[j+1];bpos[j+2]+=bvel[j+2];bvel[j+1]-=.0015;bvel[j]*=.985;bvel[j+2]*=.985}bg.attributes.position.needsUpdate=true}bm.opacity=Math.max(0,blife);
+const fl=sm(.85,.875,q)*(1-sm(.875,.92,q));flash.style.opacity=(fl*.75).toFixed(3);
+const inForge=fr.top<innerHeight*.5&&fr.bottom>innerHeight*.5;
+wsT.set(wide?(inForge?3.8:5.2):0,wide?-.3:(inForge?2.2:1.4),0);ws.lerp(wsT,still?1:.06);world.position.copy(ws);world.rotation.y=mx*.3+(A===1&&B===1?Math.sin(time*.3)*.1:0);
+const close=sm(.08,.2,q)*(1-sm(.34,.46,q));const z=(wide?15.5:(cam.aspect<.8?19:15))-close*3.5;
+const shk=still?0:sm(.84,.87,q)*(1-sm(.9,.95,q))*.18;cam.position.set(mx*.9+(Math.random()-.5)*shk,2.2-my*.6+close*1.4+(Math.random()-.5)*shk,z);cam.lookAt(ws.x*.42,1.2+rise*4-close*.8,0);
+comp?comp.render():R.render(S,cam)}}
+
+const tick=now=>{requestAnimationFrame(tick);dom();render3d(now)};requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
