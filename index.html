@@ -274,10 +274,6 @@ form.cf{display:grid;gap:14px;background:rgba(15,12,10,.9);border:1px solid var(
 .cf input,.cf textarea{font:16px Inter;color:var(--ink);background:#080605;border:1px solid #2e2620;border-radius:10px;padding:12px 14px;min-height:46px}
 .cf textarea{min-height:140px;resize:vertical}
 .cf input:focus,.cf textarea:focus{outline:2px solid var(--hot);border-color:transparent}
-#ok{min-height:1.4em;margin:0;font-size:14px;color:var(--mute)}
-.cf .btn{position:relative;overflow:visible}
-.emb{position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:50%;background:var(--hot2);pointer-events:none;animation:emb .9s ease-out forwards}
-@keyframes emb{to{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
 @media(max-width:860px){.contact,.row2{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band ctS" id="contact"><div class="wrap contact">
@@ -287,12 +283,11 @@ form.cf{display:grid;gap:14px;background:rgba(15,12,10,.9);border:1px solid var(
 <a href="mailto:abhinavrishisaka@gmail.com"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></i><span><small>Email</small>abhinavrishisaka@gmail.com</span></a>
 <div><i><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11a7 7 0 0114 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><span><small>Location</small>Hyderabad, Telangana, India</span></div>
 </div></div>
-<form class="cf fade" id="cf" novalidate>
-<div class="row2"><label>Name<input id="n1" autocomplete="name" required></label><label>Email<input id="e1" type="email" autocomplete="email" required></label></div>
-<label>Subject<input id="s1"></label>
-<label>Message<textarea id="m1" required></textarea></label>
+<form class="cf fade" id="cf" action="https://formspree.io/f/mzegevyo" method="POST">
+<div class="row2"><label>Name<input id="n1" name="name" autocomplete="name" required></label><label>Email<input id="e1" name="email" type="email" autocomplete="email" required></label></div>
+<label>Subject<input id="s1" name="subject"></label>
+<label>Message<textarea id="m1" name="message" required></textarea></label>
 <div><button class="btn" type="submit" data-mag>Send message</button></div>
-<p id="ok" role="status"></p>
 </form>
 </div></section>
 
@@ -347,8 +342,6 @@ const nav=$('nav');
 $('burger').onclick=()=>{const o=nav.classList.toggle('open');$('burger').setAttribute('aria-expanded',o)};
 $('links').onclick=e=>{if(e.target.closest('a'))nav.classList.remove('open')};
 $$('[data-subj]').forEach(a=>a.addEventListener('click',()=>{$('s1').value=a.dataset.subj}));
-$('cf').onsubmit=e=>{e.preventDefault();const ok=$('ok');if(!$('n1').value.trim()||!/^\S+@\S+\.\S+$/.test($('e1').value.trim())||!$('m1').value.trim()){ok.textContent='Please add your name, a valid email and a message.';return}const sub=$('s1').value.trim()||'New enquiry from veixon.com',body=`Name: ${$('n1').value.trim()}\nEmail: ${$('e1').value.trim()}\n\n${$('m1').value.trim()}`;location.href=`mailto:abhinavrishisaka@gmail.com?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`;ok.textContent='Opening your email app with the message ready to send. If nothing opens, email abhinavrishisaka@gmail.com.';if(!still){const b=$('cf').querySelector('.btn');for(let i=0;i<26;i++){const d=document.createElement('i');d.className='emb';const a=Math.random()*6.283,r=50+Math.random()*90;d.style.setProperty('--dx',Math.cos(a)*r+'px');d.style.setProperty('--dy',Math.sin(a)*r-40+'px');d.style.animationDelay=Math.random()*.15+'s';b.appendChild(d);setTimeout(()=>d.remove(),1200)}}};
-
 let lenis=null;
 if(!still&&window.Lenis){try{lenis=new Lenis({lerp:.09,smoothWheel:true});document.documentElement.classList.add('lenis')}catch(e){lenis=null}}
 const goTo=t=>{if(t===0){lenis?lenis.scrollTo(0,{duration:1.6}):scrollTo({top:0,behavior:still?'auto':'smooth'});return}const el=typeof t==='string'?document.querySelector(t):t;if(!el)return;lenis?lenis.scrollTo(el,{duration:1.6}):el.scrollIntoView({behavior:still?'auto':'smooth'})};
